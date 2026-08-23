@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jeshintaa 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:"DM Sans",sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%,#ffd9e7 0%,transparent 35%),
+        radial-gradient(circle at 80% 80%,#fbc5dc 0%,transparent 35%),
+        linear-gradient(135deg,#fff0f5,#ffdbe8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#5d3948;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.blur{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(50px);
+    opacity:.55;
+}
+
+.blur.one{
+    width:180px;
+    height:180px;
+    background:#ffb4d0;
+    top:-50px;
+    left:-50px;
+}
+
+.blur.two{
+    width:220px;
+    height:220px;
+    background:#f6a9cf;
+    right:-70px;
+    bottom:-60px;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart{
+    position:absolute;
+    bottom:-50px;
+    opacity:.65;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.7;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(25deg);
+        opacity:0;
+    }
+}
+
+/* CARD */
+
+.card{
+    position:relative;
+    z-index:5;
+    width:min(90%,430px);
+    min-height:500px;
+    padding:42px 30px 35px;
+    background:rgba(255,255,255,.78);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:30px;
+    box-shadow:
+        0 25px 70px rgba(168,76,111,.18),
+        0 5px 20px rgba(255,255,255,.8) inset;
+    backdrop-filter:blur(18px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    animation:cardIn .8s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.94);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* ICON */
+
+.icon{
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:46px;
+    margin-bottom:25px;
+    background:linear-gradient(145deg,#ffe5ef,#ffd0e1);
+    box-shadow:
+        0 10px 30px rgba(213,91,137,.18),
+        inset 0 2px 5px white;
+    animation:breathe 2.5s infinite ease-in-out;
+}
+
+@keyframes breathe{
+    50%{
+        transform:translateY(-5px) scale(1.04);
+    }
+}
+
+/* TEXT */
+
+.small{
+    font-size:13px;
+    color:#bd7b96;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+h1{
+    font-size:31px;
+    line-height:1.2;
+    color:#573343;
+    margin-bottom:16px;
+}
+
+.script{
+    font-family:Pacifico,cursive;
+    color:#e66c9a;
+    font-size:31px;
+}
+
+.text{
+    font-size:16px;
+    line-height:1.75;
+    color:#795466;
+    max-width:340px;
+    margin-bottom:27px;
+}
+
+.highlight{
+    color:#e35e91;
+    font-weight:700;
+}
+
+/* BUTTON */
+
+button{
+    border:none;
+    outline:none;
+    padding:14px 30px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ec78a3,#dc5c91);
+    color:white;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:
+        0 10px 25px rgba(218,88,137,.3),
+        inset 0 1px 2px rgba(255,255,255,.5);
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(218,88,137,.4);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* PROGRESS */
+
+.progress{
+    display:flex;
+    gap:6px;
+    margin-top:27px;
+}
+
+.dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#eac1d0;
+    transition:.3s;
+}
+
+.dot.active{
+    width:20px;
+    border-radius:10px;
+    background:#e36a98;
+}
+
+/* FOOTER */
+
+.footer{
+    position:absolute;
+    bottom:16px;
+    font-size:11px;
+    color:#c18da1;
+}
+
+/* PAGE CHANGE */
+
+.page{
+    animation:pageIn .55s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* FINAL */
+
+.final-heart{
+    font-size:72px;
+    animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.18)}
+}
+
+.final-title{
+    font-family:Pacifico,cursive;
+    font-size:38px;
+    color:#e15d91;
+    margin:20px 0 15px;
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    z-index:20;
+    animation:confettiFall 3s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+@media(max-height:650px){
+    .card{
+        min-height:430px;
+        padding:25px;
+    }
+
+    .icon{
+        width:70px;
+        height:70px;
+        font-size:35px;
+        margin-bottom:15px;
+    }
+
+    h1{
+        font-size:26px;
+    }
+
+    .script{
+        font-size:28px;
+    }
+
+    .text{
+        margin-bottom:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="blur one"></div>
+    <div class="blur two"></div>
+</div>
+
+<div id="hearts"></div>
+
+<div class="card" id="card">
+
+    <div class="page" id="page">
+
+        <div class="icon">💌</div>
+
+        <div class="small">A little surprise</div>
+
+        <h1>
+            Ada sesuatu<br>
+            <span class="script">buat kamu...</span>
+        </h1>
+
+        <p class="text">
+            Sebelum kamu lanjut,
+            aku cuma mau bilang...
+            <br><br>
+            <span class="highlight">jangan buru-buru tutup halaman ini yaa 🤭</span>
+        </p>
+
+        <button onclick="nextPage()">
+            Buka 💗
+        </button>
+
+    </div>
+
+    <div class="progress" id="progress">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="footer">
+        made specially for you ♡
+    </div>
+
+</div>
+
+<script>
+
+let pageNumber = 0;
+
+const pages = [
+
+{
+    icon:"💌",
+    small:"A little surprise",
+    title:`Ada sesuatu<br><span class="script">buat kamu...</span>`,
+    text:`Sebelum kamu lanjut, aku cuma mau bilang...<br><br><span class="highlight">jangan buru-buru tutup halaman ini yaa 🤭</span>`,
+    button:"Buka 💗"
+},
+
+{
+    icon:"🌷",
+    small:"Untuk seseorang",
+    title:`Kamu tahu nggak,<br><span class="script">Jeshintaa?</span>`,
+    text:`Dari banyaknya orang yang aku kenal,<br>entah kenapa kamu punya tempat yang sedikit berbeda.<br><br><span class="highlight">Kamu itu spesial. 💕</span>`,
+    button:"Lanjut →"
+},
+
+{
+    icon:"🥹",
+    small:"Jujur sedikit",
+    title:`Sebenarnya...<br><span class="script">aku senang ada kamu.</span>`,
+    text:`Mungkin aku nggak selalu bilang,<br>tapi setiap ngobrol sama kamu itu selalu bikin hari terasa lebih baik.<br><br>Dan aku cuma berharap kita tetap dekat. 🤍`,
+    button:"Masih mau lanjut? 💗"
+},
+
+{
+    icon:"❤️",
+    small:"Pesan terakhir",
+    title:`Thank you,<br><span class="script">Jeshintaa.</span>`,
+    text:`Makasih sudah menjadi seseorang yang menyenangkan untuk dikenal.<br><br><span class="highlight">Semoga hari kamu selalu dipenuhi hal-hal baik. 🌷</span>`,
+    button:"Klik terakhir ✨"
+}
+
+];
+
+function nextPage(){
+
+    pageNumber++;
+
+    if(pageNumber >= pages.length){
+
+        showFinal();
+
+        return;
+    }
+
+    const data = pages[pageNumber];
+
+    const page = document.getElementById("page");
+
+    page.classList.remove("page");
+
+    void page.offsetWidth;
+
+    page.classList.add("page");
+
+    page.innerHTML = `
+
+        <div class="icon">${data.icon}</div>
+
+        <div class="small">${data.small}</div>
+
+        <h1>${data.title}</h1>
+
+        <p class="text">${data.text}</p>
+
+        <button onclick="nextPage()">
+            ${data.button}
+        </button>
+
+    `;
+
+    updateProgress();
+
+    burstHearts();
+}
+
+function updateProgress(){
+
+    const dots=document.querySelectorAll(".dot");
+
+    dots.forEach((dot,index)=>{
+
+        if(index <= pageNumber){
+            dot.classList.add("active");
+        }else{
+            dot.classList.remove("active");
+        }
+
+    });
+}
+
+function showFinal(){
+
+    const card=document.getElementById("card");
+
+    card.innerHTML=`
+
+        <div class="page">
+
+            <div class="final-heart">💗</div>
+
+            <div class="small">Yeeey!</div>
+
+            <div class="final-title">
+                Lovee Youuu
+            </div>
+
+            <h1>
+                Jeshintaa 🥹💕
+            </h1>
+
+            <p class="text">
+                Kalau kamu sampai di sini,
+                berarti kamu berhasil membuka
+                semua pesanku. hehe 🤭
+                <br><br>
+                <span class="highlight">
+                Semoga kamu suka kejutan kecil ini.
+                </span>
+                <br><br>
+                Jangan lupa senyum hari ini yaa 🌷
+            </p>
+
+            <button onclick="celebrate()">
+                Ulangi 💌
+            </button>
+
+        </div>
+
+        <div class="footer">
+            with love ♡
+        </div>
+
+    `;
+
+    burstHearts();
+
+    setTimeout(celebrate,500);
+}
+
+function celebrate(){
+
+    for(let i=0;i<35;i++){
+
+        setTimeout(()=>{
+
+            const c=document.createElement("div");
+
+            c.className="confetti";
+
+            const items=["💗","💕","🌸","✨","💖","🌷"];
+
+            c.innerHTML=items[
+                Math.floor(Math.random()*items.length)
+            ];
+
+            c.style.left=Math.random()*100+"%";
+
+            c.style.fontSize=
+                (12+Math.random()*20)+"px";
+
+            c.style.animationDuration=
+                (2+Math.random()*2)+"s";
+
+            document.body.appendChild(c);
+
+            setTimeout(()=>{
+                c.remove();
+            },4000);
+
+        },i*60);
+    }
+}
+
+function createHeart(){
+
+    const h=document.createElement("div");
+
+    h.className="floating-heart";
+
+    const items=["♡","♥","💕","💗","🌸"];
+
+    h.innerHTML=
+        items[Math.floor(Math.random()*items.length)];
+
+    h.style.left=Math.random()*100+"%";
+
+    h.style.fontSize=
+        (13+Math.random()*20)+"px";
+
+    h.style.animationDuration=
+        (5+Math.random()*5)+"s";
+
+    document.getElementById("hearts").appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },10000);
+}
+
+function burstHearts(){
+
+    for(let i=0;i<12;i++){
+
+        setTimeout(createHeart,i*80);
+
+    }
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+  </html>
